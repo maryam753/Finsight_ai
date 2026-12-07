@@ -134,3 +134,4 @@ python scripts/score_ablation.py
 - Model: Groq free tier, `openai/gpt-oss-120b`. Embeddings: `BAAI/bge-small-en-v1.5`, run locally.
 - FinanceBench was not used.
 - Licence: MIT, see the LICENSE file. The SEC filings are public documents; the model and the embedding model have their own terms of use.
+# Finsight_ai
