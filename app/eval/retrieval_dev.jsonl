@@ -1,0 +1,12 @@
+{"id": "r01", "question": "Why did Tesla's total automotive gross margin decrease in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_035"]}
+{"id": "r02", "question": "Why did Tesla's cost of automotive sales revenue decrease in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_034"]}
+{"id": "r03", "question": "Why did Tesla's automotive leasing revenue decrease in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_030"]}
+{"id": "r04", "question": "Why did Tesla's energy generation and storage revenue increase in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_031"]}
+{"id": "r05", "question": "What drove the increase in Tesla's automotive regulatory credits revenue in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_030"]}
+{"id": "r06", "question": "Why did Tesla's services and other revenue increase in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_030"]}
+{"id": "r07", "question": "What was Tesla's total gross margin in 2024 compared with 2023?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_032"]}
+{"id": "r08", "question": "What made Tesla's vehicles cheaper to build in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_034", "TSLA_2024_7_007"]}
+{"id": "r09", "question": "Did Tesla's car prices go down in 2024, and how did that affect margins?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_035"]}
+{"id": "r10", "question": "Why did Tesla earn less from leasing cars in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_030"]}
+{"id": "r11", "question": "How much did Tesla's energy storage business grow in 2024 and what caused it?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_031"]}
+{"id": "r12", "question": "What caused the big drop in Tesla's bottom-line earnings in 2024?", "cik": 1318605, "year": 2024, "expected": ["TSLA_2024_7_003"]}

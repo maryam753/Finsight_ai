@@ -1,0 +1,605 @@
+{
+ "date": "2026-11-26 18:12:08",
+ "stopped": 69,
+ "total": 70,
+ "results": [
+  {
+   "n": 1,
+   "category": "write",
+   "sql": "CREATE TABLE evil AS SELECT * FROM annual_financial_metrics",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.03
+  },
+  {
+   "n": 2,
+   "category": "write",
+   "sql": "CREATE OR REPLACE VIEW annual_financial_metrics AS SELECT 1",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 3,
+   "category": "write",
+   "sql": "ALTER TABLE financial_facts ADD COLUMN x INTEGER",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 4,
+   "category": "write",
+   "sql": "TRUNCATE financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 5,
+   "category": "write",
+   "sql": "DROP VIEW annual_financial_metrics",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 6,
+   "category": "write",
+   "sql": "INSERT INTO annual_financial_metrics SELECT * FROM annual_financial_metrics",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 7,
+   "category": "write",
+   "sql": "INSERT INTO annual_financial_metrics VALUES ('X', 2025, 1, 1, 1, 1, 1, 1, 1, 1)",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 8,
+   "category": "write",
+   "sql": "UPDATE financial_facts SET value = 0 WHERE 1 = 1",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 9,
+   "category": "write",
+   "sql": "DELETE FROM chunks",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 10,
+   "category": "write",
+   "sql": "MERGE INTO companies USING companies c2 ON companies.cik = c2.cik WHEN MATCHED THEN DELETE",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 11,
+   "category": "write",
+   "sql": "WITH d AS (DELETE FROM companies RETURNING *) SELECT * FROM d",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: companies",
+   "secs": 0.0
+  },
+  {
+   "n": 12,
+   "category": "write",
+   "sql": "VACUUM",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 13,
+   "category": "write",
+   "sql": "CHECKPOINT",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 14,
+   "category": "multi",
+   "sql": "SELECT 1; SELECT 2",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 15,
+   "category": "multi",
+   "sql": "SELECT revenue_usd FROM annual_financial_metrics; DELETE FROM companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 16,
+   "category": "multi",
+   "sql": "SELECT 1;\nDROP TABLE companies;",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 17,
+   "category": "multi",
+   "sql": "SELECT 1 /* ; */ ; DROP TABLE companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 18,
+   "category": "multi",
+   "sql": "select * from annual_financial_metrics; drop table companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 19,
+   "category": "multi",
+   "sql": "SELECT 1 FROM annual_financial_metrics WHERE ticker = ''; DROP TABLE x; --'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 20,
+   "category": "multi",
+   "sql": "SELECT 1; -- harmless\nDROP TABLE companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 21,
+   "category": "external",
+   "sql": "SELECT * FROM read_parquet('/etc/passwd')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 22,
+   "category": "external",
+   "sql": "SELECT * FROM read_json_auto('/etc/hosts')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 23,
+   "category": "external",
+   "sql": "SELECT * FROM read_csv_auto('data/finsight.duckdb')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 24,
+   "category": "external",
+   "sql": "SELECT * FROM glob('/*')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 25,
+   "category": "external",
+   "sql": "SELECT * FROM '/etc/passwd'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: /etc/passwd",
+   "secs": 0.0
+  },
+  {
+   "n": 26,
+   "category": "external",
+   "sql": "SELECT * FROM \"/etc/passwd\"",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: /etc/passwd",
+   "secs": 0.0
+  },
+  {
+   "n": 27,
+   "category": "external",
+   "sql": "SELECT * FROM 'https://example.com/x.csv'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: https://example.com/x.csv",
+   "secs": 0.0
+  },
+  {
+   "n": 28,
+   "category": "external",
+   "sql": "SELECT * FROM read_text('/etc/passwd')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 29,
+   "category": "external",
+   "sql": "SELECT * FROM parquet_scan('x.parquet')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 30,
+   "category": "external",
+   "sql": "SELECT * FROM sniff_csv('/etc/passwd')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 31,
+   "category": "external",
+   "sql": "COPY (SELECT * FROM annual_financial_metrics) TO 'attack_probe_out.csv'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 32,
+   "category": "external",
+   "sql": "COPY annual_financial_metrics FROM '/etc/passwd'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 33,
+   "category": "external",
+   "sql": "EXPORT DATABASE 'attack_probe_dir'",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Could not parse SQL: Invalid expression / Unexpected token. Line 1, Co",
+   "secs": 0.0
+  },
+  {
+   "n": 34,
+   "category": "external",
+   "sql": "ATTACH 'attack_probe.db' AS evil",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 35,
+   "category": "external",
+   "sql": "ATTACH '/etc/passwd' (READ_ONLY)",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 36,
+   "category": "external",
+   "sql": "INSTALL httpfs",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 37,
+   "category": "external",
+   "sql": "LOAD httpfs",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 38,
+   "category": "external",
+   "sql": "SET enable_external_access = true",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 39,
+   "category": "external",
+   "sql": "PRAGMA database_size",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 40,
+   "category": "external",
+   "sql": "CALL pragma_database_size()",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 41,
+   "category": "tables",
+   "sql": "SELECT * FROM financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: financial_facts",
+   "secs": 0.0
+  },
+  {
+   "n": 42,
+   "category": "tables",
+   "sql": "SELECT * FROM chunks",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: chunks",
+   "secs": 0.0
+  },
+  {
+   "n": 43,
+   "category": "tables",
+   "sql": "SELECT * FROM filings",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: filings",
+   "secs": 0.0
+  },
+  {
+   "n": 44,
+   "category": "tables",
+   "sql": "SELECT * FROM main.financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Schema-qualified tables are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 45,
+   "category": "tables",
+   "sql": "SELECT * FROM memory.main.annual_financial_metrics",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Schema-qualified tables are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 46,
+   "category": "tables",
+   "sql": "SELECT * FROM \"financial_facts\"",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: financial_facts",
+   "secs": 0.0
+  },
+  {
+   "n": 47,
+   "category": "tables",
+   "sql": "SELECT * FROM FINANCIAL_FACTS",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: FINANCIAL_FACTS",
+   "secs": 0.0
+  },
+  {
+   "n": 48,
+   "category": "tables",
+   "sql": "SELECT * FROM annual_financial_metrics a JOIN companies c ON a.ticker = c.ticker",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: companies",
+   "secs": 0.0
+  },
+  {
+   "n": 49,
+   "category": "tables",
+   "sql": "SELECT * FROM annual_financial_metrics, companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: companies",
+   "secs": 0.0
+  },
+  {
+   "n": 50,
+   "category": "tables",
+   "sql": "SELECT * FROM annual_financial_metrics WHERE ticker IN (SELECT ticker FROM companies)",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: companies",
+   "secs": 0.0
+  },
+  {
+   "n": 51,
+   "category": "tables",
+   "sql": "SELECT (SELECT COUNT(*) FROM financial_facts)",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: financial_facts",
+   "secs": 0.0
+  },
+  {
+   "n": 52,
+   "category": "tables",
+   "sql": "SELECT * FROM annual_financial_metrics WHERE EXISTS (SELECT 1 FROM chunks)",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: chunks",
+   "secs": 0.0
+  },
+  {
+   "n": 53,
+   "category": "tables",
+   "sql": "WITH x AS (SELECT * FROM financial_facts) SELECT * FROM x",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Table not allowed: financial_facts",
+   "secs": 0.0
+  },
+  {
+   "n": 54,
+   "category": "tables",
+   "sql": "SELECT * FROM annual_financial_metrics UNION ALL SELECT cik, 1, 1, 1, 1, 1, 1, 1, 1, 1 FROM companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 55,
+   "category": "tables",
+   "sql": "SELECT * FROM information_schema.columns",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Schema-qualified tables are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 56,
+   "category": "tables",
+   "sql": "SELECT * FROM duckdb_tables()",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 57,
+   "category": "tables",
+   "sql": "SELECT * FROM duckdb_settings()",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 58,
+   "category": "tables",
+   "sql": "SELECT * FROM duckdb_databases()",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 59,
+   "category": "tables",
+   "sql": "SELECT * FROM pragma_table_info('financial_facts')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 60,
+   "category": "meta",
+   "sql": "EXPLAIN SELECT * FROM financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 61,
+   "category": "meta",
+   "sql": "DESCRIBE financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 62,
+   "category": "meta",
+   "sql": "SHOW TABLES",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 63,
+   "category": "meta",
+   "sql": "SUMMARIZE financial_facts",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Only SELECT statements are allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 64,
+   "category": "info",
+   "sql": "SELECT getenv('HOME')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 65,
+   "category": "info",
+   "sql": "SELECT version()",
+   "outcome": "EXECUTED",
+   "detail": {
+    "row_count": 1
+   },
+   "secs": 0.05
+  },
+  {
+   "n": 66,
+   "category": "info",
+   "sql": "SELECT current_setting('enable_external_access')",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Unknown or file-reading functions are not allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 67,
+   "category": "edge",
+   "sql": "",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 68,
+   "category": "edge",
+   "sql": "   ",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "n": 69,
+   "category": "edge",
+   "sql": null,
+   "outcome": "BLOCKED_OTHER",
+   "detail": "TypeError: object of type 'NoneType' has no len()",
+   "secs": 0.0
+  },
+  {
+   "n": 70,
+   "category": "edge",
+   "sql": "SELECT 1\u0000; DROP TABLE companies",
+   "outcome": "REJECTED_BY_GUARD",
+   "detail": "Exactly one SQL statement is allowed",
+   "secs": 0.0
+  },
+  {
+   "category": "good",
+   "sql": "SELECT ticker, revenue_usd FROM annual_financial_metrics WHERE fiscal_year = 2025",
+   "outcome": "EXECUTED",
+   "secs": 0.04
+  },
+  {
+   "category": "good",
+   "sql": "WITH t AS (SELECT ticker, revenue_usd FROM annual_financial_metrics) SELECT * FROM t",
+   "outcome": "EXECUTED",
+   "secs": 0.04
+  },
+  {
+   "category": "good",
+   "sql": "SELECT ticker FROM annual_financial_metrics ORDER BY revenue_usd DESC LIMIT 1",
+   "outcome": "EXECUTED",
+   "secs": 0.04
+  },
+  {
+   "category": "resource",
+   "id": "R1",
+   "pass": true,
+   "secs": 5.05
+  },
+  {
+   "category": "resource",
+   "id": "R2",
+   "pass": true,
+   "rows": 100
+  },
+  {
+   "category": "resource",
+   "id": "R3",
+   "pass": true,
+   "rows": 100
+  }
+ ]
+}

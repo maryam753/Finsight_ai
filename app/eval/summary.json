@@ -1,0 +1,92 @@
+{
+  "note": "Numbers copied by hand from docs/evaluation_report.md. They were measured on gold v1 before the fixes listed below. results_after_fixes is empty until the runs are repeated.",
+  "gold_set": {
+    "name": "gold v1",
+    "questions": 60,
+    "runs_per_question": 3,
+    "frozen_fingerprint": "2affdc3d9b740e7a",
+    "questions_written_by": "assistant, not independent"
+  },
+  "model": {
+    "provider": "groq",
+    "name": "openai/gpt-oss-120b"
+  },
+  "results_before_fixes": {
+    "routing": {
+      "ai_router_correct": 57,
+      "of": 60,
+      "keyword_rules_correct": 38
+    },
+    "sql": {
+      "rows_returned_correct": "20/20",
+      "answer_text_correct_pct": "65 to 70"
+    },
+    "sql_safety": {
+      "prd_categories_stopped": "40/40",
+      "all_attacks_stopped": "69/70"
+    },
+    "retrieval": {
+      "hit_at_5_vector_pct": 74,
+      "hit_at_5_hybrid_pct": 78,
+      "end_to_end_key_chunk_pct": 41
+    },
+    "answers": {
+      "hand_read_sample_fully_correct": "12/20 (first pass)",
+      "invented_numbers_found": 0
+    },
+    "latency_seconds": {
+      "median_all": 10.9,
+      "p95_all": 30.6,
+      "median_hybrid": 25.5
+    }
+  },
+  "ablation_answer_level_proxy": {
+    "sql_answer_correct": {
+      "full_system": "13/20",
+      "rules_router": "11/20",
+      "plain_rag": "4/20"
+    },
+    "false_premise_flagged": {
+      "full_system": "3/3",
+      "rules_router": "1/3",
+      "plain_rag": "2/3"
+    }
+  },
+  "changes_after_evaluation": [
+    "SQL guard caps an explicit LIMIT at 100",
+    "build_facts turns every numeric SQL column into a fact and adds a ranking fact",
+    "document search uses hybrid search with 5 passages for one company",
+    "answers state the fiscal year that was searched when the question names none"
+  ],
+  "results_after_fixes": {
+    "label": "after fixes on seen questions (gold v1, one run); not held-out",
+    "system_fingerprint_file": "app/eval/system_v2.sha256",
+    "routing": {
+      "correct": 56,
+      "of": 60
+    },
+    "sql": {
+      "rows_returned_correct": "20/20",
+      "answer_text_correct": "19/20"
+    },
+    "retrieval": {
+      "key_chunk_among_passages_used": "15/27",
+      "where_key_year_searched": "15/19",
+      "mrr": 0.411
+    },
+    "traceability": {
+      "answers_with_every_number_sentence_marked": "53/55"
+    },
+    "number_scan": {
+      "answers_with_numbers": 34,
+      "unmatched_numbers": 0
+    },
+    "latency_seconds": {
+      "median_all": 12.5,
+      "p95_all": 32.7,
+      "median_hybrid": 26.4
+    },
+    "tokens_60_valid_records": 147648
+  },
+  "held_out_gold_set": "not written; no PRD target is demonstrated on unseen questions"
+}

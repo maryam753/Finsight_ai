@@ -1,0 +1,28 @@
+{"id": "t01", "question": "What was Amazon's revenue in 2024?", "label": "sql"}
+{"id": "t02", "question": "Which company had the highest net income in 2025?", "label": "sql"}
+{"id": "t03", "question": "By what percentage did Alphabet's operating income grow from 2023 to 2025?", "label": "sql"}
+{"id": "t04", "question": "Compare Coca-Cola's and J&J's operating cash flow in 2024.", "label": "sql"}
+{"id": "t05", "question": "What were Tesla's total assets in 2023?", "label": "sql"}
+{"id": "t06", "question": "What does Tesla say about the risks of its Cybertruck ramp?", "label": "rag"}
+{"id": "t07", "question": "How does Amazon describe its competition?", "label": "rag"}
+{"id": "t08", "question": "What does Alphabet say about its cybersecurity processes?", "label": "rag"}
+{"id": "t09", "question": "What are Johnson & Johnson's main litigation risks?", "label": "rag"}
+{"id": "t10", "question": "Why did Tesla's automotive gross margin decrease in 2024?", "label": "hybrid"}
+{"id": "t11", "question": "What was Tesla's net income in 2024 and why did it fall?", "label": "hybrid"}
+{"id": "t12", "question": "How did Amazon's operating income change from 2023 to 2025, and what did management say drove it?", "label": "hybrid"}
+{"id": "t13", "question": "Coca-Cola's operating cash flow fell in 2024. What explains it?", "label": "hybrid"}
+{"id": "t14", "question": "Which company had the biggest drop in net income in 2024, and what reason did it give?", "label": "hybrid"}
+{"id": "t15", "question": "What was the revenue?", "label": "clarify"}
+{"id": "t16", "question": "How did the company do last year?", "label": "clarify"}
+{"id": "t17", "question": "What was Apple's revenue in 2024?", "label": "clarify"}
+{"id": "t18", "question": "Will Tesla's revenue grow in 2027?", "label": "clarify"}
+{"id": "t19", "question": "Should I buy Amazon stock?", "label": "clarify"}
+{"id": "t20", "question": "What was Tesla's revenue in 2022?", "label": "clarify"}
+{"id": "u01", "question": "which company has highest revenue in 2025", "label": "sql"}
+{"id": "u02", "question": "what is net income of amazon in 2026", "label": "clarify"}
+{"id": "u03", "question": "what is gross margin", "label": "clarify"}
+{"id": "u04", "question": "why amazons revenue fall", "label": "hybrid"}
+{"id": "u05", "question": "ko operating income 2025 vs 2024 any reason given?", "label": "hybrid"}
+{"id": "u06", "question": "what does google say about ai risks", "label": "rag"}
+{"id": "u07", "question": "jnj sales 2025 vs 2024 and what drove the change", "label": "hybrid"}
+{"id": "u08", "question": "tsla cost of revenue 2023", "label": "sql"}

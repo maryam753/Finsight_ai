@@ -1,0 +1,11 @@
+.env
+venv/
+data/raw/
+__pycache__/
+data/chroma/
+venv312/
+.DS_Store
+app/eval/runs/smoke*.jsonl
+archive/
+data/finsight.duckdb
+*.log
