@@ -30,7 +30,7 @@ export default function Landing() {
       <section className="lhero">
         <div>
           <span className="badge vi">AI-powered financial intelligence</span>
-          <h1>Your AI assistant for <span className="grad">10-K filing analysis</span></h1>
+          <h1>Financial questions <span className="grad"> routed to the right source.</span></h1>
           <p className="lead muted">Ask about revenue, profit or cash flow for Alphabet, Amazon, Johnson &amp; Johnson, Coca-Cola and Tesla. Numbers come from SEC data, explanations from the filing text, and every answer shows its source.</p>
           <div className="row wrap">
             <a className="btn pri" href="#/app">Try FinSight <Icon n="arrow" s={16} /></a>

@@ -230,8 +230,7 @@ export default function Dashboard() {
               <section className="card hero">
                 <div>
                   <Badge c="vi">AI financial assistant</Badge>
-                  <h2>Your AI co-pilot for <span className="grad">10-K analysis</span></h2>
-                  <p className="muted">Ask about revenue, profit, cash flow or what the filings say. Every answer shows its SQL, evidence and tool trace.</p>
+<h2>Your AI co-pilot for <span className="grad">financial questions</span></h2>                  <p className="muted">Ask about revenue, profit, cash flow or what the filings say. Every answer shows its SQL, evidence and tool trace.</p>
                   <button className="btn pri" onClick={() => input.current?.focus()}><Icon n="spark" s={16} /> Ask FinSight</button>
                 </div>
                 <div className="docs" aria-hidden="true"><i>10-Q</i><i className="mid">10-K</i><i>Annual</i></div>
