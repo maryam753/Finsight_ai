@@ -1,10 +1,15 @@
 # FinSight AI 2.0
 
-A read-only financial question-answering assistant over the 10-K filings of five companies (Alphabet, Amazon, Johnson & Johnson, Coca-Cola, Tesla), fiscal years 2023 to 2025. Numbers come from a DuckDB database of SEC XBRL facts. Explanations come from the text of the 10-K filings (Chroma vector index). A LangGraph pipeline routes each question to SQL, document search, both (hybrid), or a refusal (clarify), and shows the SQL, the evidence and the tool trace.
+A read-only financial question-answering assistant built over the 10-K filings of five companies: Alphabet, Amazon, Johnson & Johnson, Coca-Cola, and Tesla (FY 2023–2025).
 
-This is a portfolio prototype, not an investment tool. It gives no forecasts, prices or advice.
+- **Financial data:** Numbers are retrieved from a DuckDB database containing SEC XBRL facts.
+- **Document retrieval:** Explanations and supporting evidence are retrieved from 10-K filings using a Chroma vector index.
+- **Agentic workflow:** A LangGraph pipeline routes questions to SQL, document search, hybrid retrieval, or clarification/refusal.
+- **Transparency:** Displays generated SQL queries, supporting evidence, and tool execution traces.
 
-Status: evaluated on a frozen 60-question gold set. Some PRD goals are met and some are not. Read the results and the known failures below, and the full report in `docs/evaluation_report.md`. No held-out test set was written, so none of the results below shows that a PRD target was met on unseen questions.
+**Evaluation:** Evaluated against a frozen 60-question gold set, with results documented in `docs/evaluation_report.md`.
+
+This is a portfolio research prototype, not an investment tool. It does not provide financial forecasts, stock prices, or investment advice.
 
 ## How it works
 
