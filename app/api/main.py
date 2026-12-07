@@ -6,7 +6,7 @@ import threading
 
 sys.path.insert(0, ".")
 from fastapi import FastAPI, HTTPException
-
+from fastapi.middleware.cors import CORSMiddleware
 from app.agents.graph import ask_graph as ask
 from app.common import llm
 from app.api import ingest_job
@@ -17,6 +17,12 @@ from app.rag.retriever import _get_collection
 
 log = logging.getLogger("finsight")
 app = FastAPI(title="FinSight AI", version="0.1")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")],
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 _lock = threading.Lock()
 
@@ -73,6 +79,28 @@ def evaluation_summary():
             return json.load(f)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="No evaluation summary file found.")
+from app.common.schemas import VALID_TICKERS
+
+
+@app.get("/metrics")
+def metrics(ticker: str):
+    t = ticker.upper()
+    if t not in VALID_TICKERS:
+        raise HTTPException(status_code=422, detail="Unknown ticker. Allowed: " + ", ".join(sorted(VALID_TICKERS)))
+    with _lock:
+        con = get_connection()
+        try:
+            cur = con.execute(
+                "SELECT fiscal_year, revenue_usd, gross_profit_usd, operating_income_usd, "
+                "net_income_usd, operating_cash_flow_usd "
+                "FROM annual_financial_metrics WHERE ticker = ? ORDER BY fiscal_year",
+                [t],
+            )
+            cols = [d[0] for d in cur.description]
+            rows = [dict(zip(cols, r)) for r in cur.fetchall()]
+        finally:
+            con.close()
+    return {"ticker": t, "rows": rows}
 
 
 import secrets
